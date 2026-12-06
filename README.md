@@ -34,22 +34,22 @@ platform's manifest
 
 | Group | Library | Version | Purpose |
 |-------|---------|---------|---------|
-| Base | zlib | 1.3.2 | deflate/gzip |
-| Base | libffi | 3.8.0 | GObject closures |
+| Base | zlib | 1.4 | deflate/gzip |
+| Base | libffi | 3.8.3 | GObject closures |
 | Base | pcre2 | 10.49 | GLib regex |
-| Base | expat | 2.10.0 | XML (fontconfig) |
-| GLib | glib | 2.90.1 | glib/gobject/gio/gmodule |
+| Base | expat | 2.11.0 | XML (fontconfig) |
+| GLib | glib | 2.90.2 | glib/gobject/gio/gmodule |
 | GLib | proxy-libintl | 0.5 | libintl shim (no bionic/Darwin gettext) |
 | Text/font | freetype | 2.15.0 | font rasterizer (two-stage with harfbuzz) |
 | Text/font | libpng | 1.6.59 | PNG (freetype/cairo) |
-| Text/font | harfbuzz | 14.6.0 | text shaping |
-| Text/font | fontconfig | 2.18.3 | font discovery |
+| Text/font | harfbuzz | 15.2.0 | text shaping |
+| Text/font | fontconfig | 2.18.4 | font discovery |
 | Text/font | pixman | 0.46.4 | cairo pixel ops |
-| Text/font | fribidi | 1.0.17 | bidi (pango) |
+| Text/font | fribidi | 1.0.18 | bidi (pango) |
 | Graphics | cairo | 1.18.6 | 2D rendering |
-| Graphics | pango | 1.58.2 | text layout |
-| Network | openssl | 4.0.3 | TLS (curl) |
-| Network | nghttp2 | 1.70.0 | HTTP/2 (curl) |
+| Graphics | pango | 1.58.3 | text layout |
+| Network | openssl | 4.1.1 | TLS (curl) |
+| Network | nghttp2 | 1.71.0 | HTTP/2 (curl) |
 | Network | brotli | 1.2.1 | `Content-Encoding: br` (curl) |
 | Network | curl | 8.23.0 | HTTP(S), FTP(S), WebSocket only (ftp kept for the engine's directory listings; tftp/gopher/dict/telnet/file/smtp/pop3/imap/rtsp/mqtt/ldap/smb/ipfs disabled at build time, asserted in CI) |
 | Misc | sqlite3 | 3.54.1 | storage |
@@ -59,7 +59,7 @@ platform's manifest
 | Media | libogg | 1.3.6 | Ogg container framing |
 | Media | libvorbis | 1.3.7 | Vorbis audio decode |
 | Media | opus | 1.6.1 | Opus audio decode |
-| Media | dav1d | 1.5.4 | AV1 video decode (Firefox's decoder) |
+| Media | dav1d | 1.5.5 | AV1 video decode (Firefox's decoder) |
 | Media | libvpx | 1.17.0 | VP8/VP9 video decode (Android only for now; static) |
 
 lexbor, QuickJS, WAMR and Wuffs are **not** listed here: they are vendored in
@@ -75,9 +75,9 @@ comes from the distro via `apt build-dep gtk4`.
 | Library | Version | Why it is in the overlay |
 |---------|---------|--------------------------|
 | wayland-protocols | 1.48 | GTK needs ≥ 1.48; Ubuntu 26.04 ships 1.47 (XML only, no code) |
-| glib | 2.90.1 | GTK 4.25 needs ≥ 2.89.3; Ubuntu ships 2.88 (ABI-backward-compatible, so the system stack keeps working) |
-| pango | 1.58.2 | GTK 4.25 needs ≥ 1.58; Ubuntu ships 1.57 |
-| gtk | 4.25.0 | the development series toward GTK 4.26 (4.24 is stable). 4.25.0 brings large performance work in GSK (path caching, frame diffing), the action framework, CSS selector parsing/matching and paragraph/text layout, plus `GtkGridView` sections and separate X/Y blur radii |
+| glib | 2.90.2 | GTK 4.25 needs ≥ 2.89.3; Ubuntu ships 2.88 (ABI-backward-compatible, so the system stack keeps working) |
+| pango | 1.58.3 | GTK 4.25 needs ≥ 1.58; Ubuntu ships 1.57 |
+| gtk | 4.25.1 | the development series toward GTK 4.26 (4.24 is stable). 4.25.0 brings large performance work in GSK (path caching, frame diffing), the action framework, CSS selector parsing/matching and paragraph/text layout, plus `GtkGridView` sections and separate X/Y blur radii |
 
 ### Media codecs (`<video>` / `<audio>`)
 
@@ -195,9 +195,9 @@ Then put the overlay ahead of the system GTK (`PKG_CONFIG_PATH` +
 `LD_LIBRARY_PATH`, see [`linux/README.md`](linux/README.md)) and build/run the
 desktop engine as usual.
 
-- **Targets:** a development **GTK 4** (`4.25.0`, the series toward GTK 4.26)
-  built on Ubuntu against the system graphics stack, plus the GLib `2.90.1` and
-  Pango `1.58.2` it requires (newer than Ubuntu's); `x86_64`, shared libraries.
+- **Targets:** a development **GTK 4** (`4.25.1`, the series toward GTK 4.26)
+  built on Ubuntu against the system graphics stack, plus the GLib `2.90.2` and
+  Pango `1.58.3` it requires (newer than Ubuntu's); `x86_64`, shared libraries.
   Every other dependency comes from the distro, so consume it on the same
   Ubuntu release it was built on.
 - **CI:** [`.github/workflows/build-linux-deps.yml`](.github/workflows/build-linux-deps.yml)
