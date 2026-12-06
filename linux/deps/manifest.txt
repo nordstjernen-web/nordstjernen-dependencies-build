@@ -47,12 +47,12 @@ wayland-protocols 1.48 c563af8e2e784f9599fe23819a3fc5e7d946e76db9f90a2e3ba6c9a86
 # sysroots pin; GLib is ABI-backward-compatible, so the system cairo/gdk-pixbuf/
 # harfbuzz keep working against it once the overlay is first on LD_LIBRARY_PATH).
 # sha256 verified against the .sha256sum files GNOME publishes next to each tarball.
-glib        2.90.1    93c941aa17d5eb1d53fe838365f29a8b4e539c222a256d974ec8f30fc413e396  https://download.gnome.org/sources/glib/2.90/glib-2.90.1.tar.xz
-pango       1.58.2    342385b6ca3b7c73455d7c80a13b7dbe4489e00bc3bd4c5bd6ed4dce421e374a  https://download.gnome.org/sources/pango/1.58/pango-1.58.2.tar.xz
+glib        2.90.2    edf473b4f5ee70a31d2410622ee605dc4a2c8c46dbc0ec53c9abbaf3960232fd  https://download.gnome.org/sources/glib/2.90/glib-2.90.2.tar.xz
+pango       1.58.3    bab2411e28bfa926997be9846761ca67f6eb333f57d3bd6ef27fc576f9a38aac  https://download.gnome.org/sources/pango/1.58/pango-1.58.3.tar.xz
 
 # --- GTK (development release, not packaged by Ubuntu) ----------------------
 # 4.25.x is the unstable development series leading to GTK 4.26 (4.24 is the
 # current stable). Ubuntu ships only stable GTK, so we build this dev release
 # from the GNOME source tarball to test the latest Nordstjernen against it.
-# sha256 verified against GNOME's gtk-4.25.0.sha256sum.
-gtk         4.25.0    b3be06010592825c140611dad7bee538c7c535b7f091e5c24846683306a91b08  https://download.gnome.org/sources/gtk/4.25/gtk-4.25.0.tar.xz
+# sha256 verified against GNOME's gtk-4.25.1.sha256sum.
+gtk         4.25.1    223e0aaa0b483e65660bbddea2b2ffb278868d954b7558cc794cd7a847b3a158  https://download.gnome.org/sources/gtk/4.25/gtk-4.25.1.tar.xz

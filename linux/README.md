@@ -18,11 +18,11 @@ graphene, libepoxy, harfbuzz, wayland, …) comes from Ubuntu via
 
 | Setting        | Value                                                        |
 |----------------|--------------------------------------------------------------|
-| GTK            | `4.25.0` (development series toward GTK 4.26)                |
+| GTK            | `4.25.1` (development series toward GTK 4.26)                |
 | Build host     | Ubuntu (`ubuntu-26.04` runner)                              |
 | Arch           | `x86_64` (shared libraries)                                 |
 | Build system   | Meson + Ninja + pkg-config                                  |
-| Dependencies   | GLib `2.90.1` + Pango `1.58.2` built into the overlay (GTK 4.25 needs newer than Ubuntu's); the rest from `apt build-dep gtk4` |
+| Dependencies   | GLib `2.90.2` + Pango `1.58.3` built into the overlay (GTK 4.25 needs newer than Ubuntu's); the rest from `apt build-dep gtk4` |
 
 GTK 4.25.x is the **unstable development series** leading to GTK 4.26; Ubuntu
 packages only stable GTK, which is why it is built from the GNOME source

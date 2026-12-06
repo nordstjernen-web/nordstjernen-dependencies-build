@@ -65,7 +65,7 @@ want() {  # honor --only filter
 
 dep_zlib() {
   local s; s="$(fetch_source zlib)"
-  build_cmake "${s}" -DZLIB_BUILD_EXAMPLES=OFF
+  build_cmake "${s}" -DZLIB_BUILD_TESTING=OFF
 }
 
 dep_libffi() {
