@@ -4,20 +4,18 @@ Mobile build support for the [Nordstjernen](https://github.com/nordstjernen-web/
 web browser engine.
 
 This repository hosts the CI/CD that builds Nordstjernen's native third-party
-dependencies — cross-compiled for every **Android** ABI and for **iOS** (device
-+ simulator), and a development **GTK 4** for desktop **Linux** — and publishes
+dependencies — cross-compiled for every **Android** ABI, and a development
+**GTK 4** for desktop **Linux** — and publishes
 them as downloadable **prebuilt binaries**, so the engine's build scripts (and
 local developers) can consume them instead of compiling from scratch.
 
 - **Android:** `android/` → `sysroot-latest` release, consumed by nordstjernen's
   `android/scripts/build-deps.sh`.
-- **iOS:** `ios/` → `ios-sysroot-latest` release, consumed by nordstjernen's
-  `ios/scripts/build-engine.sh` (see [`ios/README.md`](ios/README.md)).
 - **Linux:** `linux/` → `linux-gtk-latest` release, a bleeding-edge dev GTK 4
   overlay for testing the desktop engine on Ubuntu (see
   [`linux/README.md`](linux/README.md)).
 
-On **mobile** the engine drops GTK 4, librsvg and gdk-pixbuf, so the Android/iOS
+On **Android** the engine drops GTK 4, librsvg and gdk-pixbuf, so the Android
 dependency set is the GLib/cairo/pango graphics stack plus the network, storage
 and image libraries — all plain C, no Rust toolchain. The **desktop Linux** port
 *does* use GTK 4: it runs on a normal Ubuntu with a full system graphics stack,
@@ -26,11 +24,9 @@ it requires, against the system libraries rather than the whole stack.
 
 ## Libraries built
 
-Both sysroots build the same stack from pinned, checksummed upstream release
-tarballs. Versions below are the current pins; the authoritative source is each
-platform's manifest
-([`android/deps/manifest.txt`](android/deps/manifest.txt),
-[`ios/deps/manifest.txt`](ios/deps/manifest.txt)).
+The Android sysroot builds the stack from pinned, checksummed upstream release
+tarballs. Versions below are the current pins; the authoritative source is the
+manifest, [`android/deps/manifest.txt`](android/deps/manifest.txt).
 
 | Group | Library | Version | Purpose |
 |-------|---------|---------|---------|
@@ -97,10 +93,7 @@ decode-oriented (encoders, CLI tools, tests and examples dropped).
 (the one static library in the otherwise-shared Android sysroot): it ships its
 own ffmpeg-style `configure` whose Android path is static-oriented, and a static
 archive — linked into the engine's own shared objects — sidesteps the shared-lib
-`-static`/`-shared` conflict and the 16 KB page-size link flag. iOS `libvpx` is
-a tracked follow-up (its `configure` hardcodes the iphoneos SDK and needs
-`external_build` + separate simulator handling); on iOS, VP8/VP9 content is far
-rarer than the platform's H.264/HLS, so it is lower priority.
+`-static`/`-shared` conflict and the 16 KB page-size link flag.
 
 #### How the rest of the media surface is covered
 
@@ -110,7 +103,7 @@ surface is split across three places, and only the gap belongs here:
 | Format(s) | Handled by | Where |
 |-----------|-----------|-------|
 | AV1 · VP8/VP9 video · Opus/Vorbis audio · Ogg | **this repo** (dav1d, libvpx, opus, libvorbis, libogg) | sysroot |
-| H.264, HEVC, AAC (patent-encumbered) | the **OS** decoders | Android `MediaCodec`, iOS VideoToolbox/AudioToolbox |
+| H.264, HEVC, AAC (patent-encumbered) | the **OS** decoders | Android `MediaCodec` |
 | GIF, PNG, JPEG, BMP images | **Wuffs** (memory-safe) | vendored in the engine tree |
 | WebP images | **libwebp** | sysroot (already built) |
 | HTML/CSS/JS, MP4/WebM demux glue | **lexbor / QuickJS / engine** | engine tree |
@@ -125,11 +118,6 @@ Firefox's `media/` tree carries a few more third-party libraries. They are *not*
 built here yet, with reasons — this is the shortlist if the engine's media
 pipeline grows:
 
-- **libvpx on iOS** (VP8/VP9 decode) — built for Android (above); iOS is the
-  remaining half. Its `configure` hardcodes the iphoneos SDK, so a static iOS
-  slice needs `external_build` plus separate device/simulator handling — its own
-  CI-verified change. Lower priority because iOS video is overwhelmingly
-  H.264/HLS via the platform.
 - **libnestegg** (WebM demuxer) — small C library that frames VP9/AV1/Opus/Vorbis
   out of `.webm`. Like lexbor/QuickJS/Wuffs it is a candidate for *engine-tree*
   vendoring rather than a sysroot library; where it lands depends on how the
@@ -167,22 +155,6 @@ Then point the engine's build at `$NORDSTJERNEN_ANDROID_SYSROOT` and run
 - **CI:** [`.github/workflows/build-deps.yml`](.github/workflows/build-deps.yml)
   publishes [`sysroot-latest`](https://github.com/nordstjernen-web/nordstjernen-dependencies-build/releases/tag/sysroot-latest)
   on every successful build of `main`.
-
-### iOS
-
-```bash
-export NORDSTJERNEN_IOS_SYSROOT="$HOME/.cache/nordstjernen-ios-sysroot"
-ios/scripts/fetch-prebuilt-deps.sh --sysroot "$NORDSTJERNEN_IOS_SYSROOT"
-```
-
-Then run nordstjernen's `ios/scripts/build-engine.sh device` (and `simulator`).
-
-- **Targets:** iOS 15+; `arm64` device (`iphoneos`) and `arm64` simulator
-  (`iphonesimulator`); static libraries; no bitcode. Built with the Xcode
-  toolchain via `xcrun`.
-- **CI:** [`.github/workflows/build-ios-deps.yml`](.github/workflows/build-ios-deps.yml)
-  publishes `ios-sysroot-latest`. See [`ios/README.md`](ios/README.md) for the
-  current (experimental) status.
 
 ### Linux (desktop GTK)
 
@@ -233,7 +205,7 @@ published only from `main`. Each asset carries a GitHub **build-provenance
 attestation** (SLSA, signed by GitHub's OIDC identity for the workflow run;
 best-effort, since a Sigstore outage must not block a security update) and
 is uploaded both to the rolling `*-latest` release and to an **immutable
-per-commit release** (`sysroot-<date>-<sha>-r<run>`, `ios-sysroot-<date>-<sha>-r<run>`,
+per-commit release** (`sysroot-<date>-<sha>-r<run>`,
 `linux-gtk-<date>-<sha>-r<run>`; a re-run of the same commit gets a new release
 rather than overwriting one a consumer may have locked). The `fetch-prebuilt-deps.sh` scripts verify the
 SHA-256 from `SHA256SUMS` and, when an authenticated `gh` CLI is present
@@ -276,7 +248,7 @@ reproducible, verified consumer build.
   drift but does not republish, so the released assets change only when `main`
   changes. Every publish writes the rolling `*-latest` release and an immutable
   per-commit one. The engine pins the immutable tag and the hash of its
-  `SHA256SUMS` in its `android/sysroot.lock` / `ios/sysroot.lock`, and its
+  `SHA256SUMS` in its `android/sysroot.lock`, and its
   `sysroot-bump` workflow opens a pull request there when a newer *attested*
   release appears. If Sigstore is down the assets are published unattested with
   a loud workflow warning; re-run the publish job once
