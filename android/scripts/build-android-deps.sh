@@ -75,7 +75,7 @@ dep_libffi() {
 
 dep_pcre2() {
   local s; s="$(fetch_source pcre2)"
-  # JIT is OFF: it is only reached through GLib's GRegex (the JS
+  # JIT is OFF, matching iOS: it is only reached through GLib's GRegex (the JS
   # engine has its own regex), and a JIT is executable-code generation we do
   # not need in a browser process. The interpreted matcher is plenty for GLib.
   build_cmake "${s}" \
