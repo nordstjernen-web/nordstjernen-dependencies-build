@@ -5,8 +5,8 @@ Ubuntu so the desktop [Nordstjernen](https://github.com/nordstjernen-web/nordstj
 engine can be tested against the latest dev GTK without waiting for the distro
 to package it.
 
-It is deliberately **different** from the `android/` and `ios/` sysroots. Those
-cross-compile the *entire* GLib/cairo/pango stack, because mobile ships no
+It is deliberately **different** from the `android/` sysroot. That
+cross-compiles the *entire* GLib/cairo/pango stack, because Android ships no
 system libraries. The desktop Linux port, by contrast, runs on a normal Ubuntu
 with a full graphics stack already installed — so here we build **only GTK**
 (plus the GLib and Pango releases it requires) against the system libraries,

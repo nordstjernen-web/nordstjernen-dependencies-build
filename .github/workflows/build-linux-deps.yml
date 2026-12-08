@@ -5,7 +5,7 @@ name: build-linux-deps
 # so the desktop Nordstjernen engine (and local devs) can test the latest dev
 # GTK without waiting for Ubuntu to package it.
 #
-# Unlike build-deps.yml (Android) and build-ios-deps.yml (iOS), this does NOT
+# Unlike build-deps.yml (Android), this does NOT
 # cross-compile the whole GLib/cairo/pango stack: the desktop port builds
 # against the system libraries, so only GTK itself is built from source.
 

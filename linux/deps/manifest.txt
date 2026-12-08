@@ -17,8 +17,8 @@
 #             signature (or a second packager), never just the PINME line.
 # - lines beginning with '#' and blank lines are ignored
 #
-# Unlike the android/ and ios/ sysroots (which cross-compile the whole
-# GLib/cairo/pango stack because mobile drops system libraries), the desktop
+# Unlike the android/ sysroot (which cross-compiles the whole
+# GLib/cairo/pango stack because Android drops system libraries), the desktop
 # Linux port builds *against* Ubuntu's system graphics stack. This manifest
 # pins only what the development GTK needs and the distro does not ship new
 # enough: GTK itself, the GLib and Pango releases it requires, and a newer
