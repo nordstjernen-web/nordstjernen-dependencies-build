@@ -18,7 +18,7 @@
 # libepoxy, harfbuzz, wayland, ... ) provided by the distro. On Ubuntu:
 #     sudo apt-get build-dep gtk4
 #
-# Unlike the android/ios sysroots, this does NOT rebuild the whole graphics
+# Unlike the android sysroot, this does NOT rebuild the whole graphics
 # stack: GTK is compiled against the system libraries. Only pieces Ubuntu does
 # not package new enough (a development release of GTK, the GLib and Pango it
 # requires, and a newer wayland-protocols) are built from source.

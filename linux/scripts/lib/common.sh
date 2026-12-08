@@ -2,7 +2,7 @@
 # Shared helpers for building the Nordstjernen Linux GTK overlay on Ubuntu.
 # Sourced by build-linux-deps.sh and fetch-prebuilt-deps.sh.
 #
-# Unlike the android/ and ios/ helpers there is no cross toolchain here: this is
+# Unlike the android/ helpers there is no cross toolchain here: this is
 # a plain native build with the host compiler, meson/ninja and pkg-config, so
 # the machinery is deliberately smaller. What it keeps from the mobile scripts
 # is the manifest-driven, checksum-verified, cached download of source tarballs.
