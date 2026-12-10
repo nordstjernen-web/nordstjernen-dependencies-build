@@ -4,7 +4,7 @@
 #
 # Unlike the android/ helpers there is no cross toolchain here: this is
 # a plain native build with the host compiler, meson/ninja and pkg-config, so
-# the machinery is deliberately smaller. What it keeps from the mobile scripts
+# the machinery is deliberately smaller. What it keeps from the Android scripts
 # is the manifest-driven, checksum-verified, cached download of source tarballs.
 
 set -euo pipefail

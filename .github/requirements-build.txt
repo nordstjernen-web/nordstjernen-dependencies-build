@@ -1,7 +1,7 @@
 # Build tooling installed from PyPI by the CI workflows. Pinned by exact
 # version AND sha256 (pip --require-hashes) so a compromised or yanked release
 # can never end up producing the published sysroots. Every file of each release
-# is listed so pip can pick the right wheel on the Linux and macOS runners.
+# is listed so pip can pick the right wheel on the Linux runners.
 # Bump deliberately: update the version and paste the digests from
 # https://pypi.org/pypi/<name>/json.
 meson==1.12.1 \
