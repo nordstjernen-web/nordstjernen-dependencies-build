@@ -1,7 +1,7 @@
 # nordstjernen-dependencies-build
 
-Mobile build support for the [Nordstjernen](https://github.com/nordstjernen-web/nordstjernen-browser)
-web browser engine.
+Prebuilt native dependencies for the [Nordstjernen](https://github.com/nordstjernen-web/nordstjernen-browser)
+web browser engine: an Android sysroot and a desktop Linux GTK overlay.
 
 This repository hosts the CI/CD that builds Nordstjernen's native third-party
 dependencies — cross-compiled for every **Android** ABI, and a development
@@ -22,6 +22,30 @@ and image libraries — all plain C, no Rust toolchain. The **desktop Linux** po
 so the Linux build compiles only GTK itself, plus the GLib and Pango releases
 it requires, against the system libraries rather than the whole stack.
 
+## Repository layout
+
+```
+.github/
+├── requirements-build.txt     # meson + ninja, pinned by version and sha256
+└── workflows/
+    ├── build-deps.yml         # Android sysroot  -> sysroot-latest
+    └── build-linux-deps.yml   # Linux GTK overlay -> linux-gtk-latest
+android/                       # see android/README.md
+├── deps/manifest.txt          # pinned versions + sha256 + URLs
+├── cross/                     # generated Meson cross-files (git-ignored)
+└── scripts/                   # build-android-deps.sh, fetch-prebuilt-deps.sh,
+                               # gen-cross-files.sh, lib/common.sh
+linux/                         # see linux/README.md
+├── deps/manifest.txt
+└── scripts/                   # build-linux-deps.sh, fetch-prebuilt-deps.sh,
+                               # lib/common.sh
+```
+
+Each platform is self-contained: its manifest is the single source of truth
+for what gets built, `build-*-deps.sh` compiles it, and `fetch-prebuilt-deps.sh`
+downloads and verifies the published result. Each workflow triggers only on
+changes under its own platform directory (or its own workflow file).
+
 ## Libraries built
 
 The Android sysroot builds the stack from pinned, checksummed upstream release
@@ -35,7 +59,7 @@ manifest, [`android/deps/manifest.txt`](android/deps/manifest.txt).
 | Base | pcre2 | 10.49 | GLib regex |
 | Base | expat | 2.11.0 | XML (fontconfig) |
 | GLib | glib | 2.90.2 | glib/gobject/gio/gmodule |
-| GLib | proxy-libintl | 0.5 | libintl shim (no bionic/Darwin gettext) |
+| GLib | proxy-libintl | 0.5 | libintl shim (bionic has no gettext) |
 | Text/font | freetype | 2.15.0 | font rasterizer (two-stage with harfbuzz) |
 | Text/font | libpng | 1.6.59 | PNG (freetype/cairo) |
 | Text/font | harfbuzz | 15.2.0 | text shaping |
@@ -56,7 +80,7 @@ manifest, [`android/deps/manifest.txt`](android/deps/manifest.txt).
 | Media | libvorbis | 1.3.7 | Vorbis audio decode |
 | Media | opus | 1.6.1 | Opus audio decode |
 | Media | dav1d | 1.5.5 | AV1 video decode (Firefox's decoder) |
-| Media | libvpx | 1.17.0 | VP8/VP9 video decode (Android only for now; static) |
+| Media | libvpx | 1.17.0 | VP8/VP9 video decode (static `libvpx.a`) |
 
 lexbor, QuickJS, WAMR and Wuffs are **not** listed here: they are vendored in
 the engine tree and compiled together with the engine, not as sysroot
@@ -89,10 +113,9 @@ browser's most hostile-input-exposed surface, each is — like every other
 dependency — pinned by exact version and verified `sha256`, and built
 decode-oriented (encoders, CLI tools, tests and examples dropped).
 
-`libvpx` is currently built for **Android only** and as a **static** `libvpx.a`
-(the one static library in the otherwise-shared Android sysroot): it ships its
-own ffmpeg-style `configure` whose Android path is static-oriented, and a static
-archive — linked into the engine's own shared objects — sidesteps the shared-lib
+`libvpx` is built as a **static** `libvpx.a` (the one static library in the
+otherwise-shared Android sysroot): it ships its own ffmpeg-style `configure`
+whose Android path is static-oriented, and a static archive — linked into the engine's own shared objects — sidesteps the shared-lib
 `-static`/`-shared` conflict and the 16 KB page-size link flag.
 
 #### How the rest of the media surface is covered
@@ -126,11 +149,12 @@ pipeline grows:
   (sample-rate conversion, `playbackRate` time-stretch, `AnalyserNode` FFT).
   Small and header-light; typically engine-vendored.
 - **libcubeb** — the audio *output* backend. It is platform glue over
-  AAudio/AudioUnit, not a decode library, so it belongs to the engine, not here.
+  AAudio (Android) and PulseAudio/PipeWire (Linux), not a decode library, so
+  it belongs to the engine, not here.
 - **libaom** (AV1 *encode*) — only needed for sending AV1 over WebRTC; large.
   Playback (decode) is already covered by dav1d.
-- **mp4parse** (Rust) — MP4 / fragmented-MP4 demux. Excluded from the mobile
-  sysroot by the repo's no-Rust-toolchain-on-mobile policy.
+- **mp4parse** (Rust) — MP4 / fragmented-MP4 demux. Excluded from the Android
+  sysroot, which is built without a Rust toolchain.
 
 On **desktop Linux** the engine links the distro's media libraries, so the GTK
 overlay builds none of the above.

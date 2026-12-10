@@ -43,8 +43,8 @@ wayland-protocols 1.48 c563af8e2e784f9599fe23819a3fc5e7d946e76db9f90a2e3ba6c9a86
 
 # --- GLib / Pango too new for the distro -----------------------------------
 # GTK 4.25 requires glib >= 2.89.3 and pango >= 1.58; ubuntu-26.04 ships glib
-# 2.88 and pango 1.57. Both are built into the overlay (same releases the mobile
-# sysroots pin; GLib is ABI-backward-compatible, so the system cairo/gdk-pixbuf/
+# 2.88 and pango 1.57. Both are built into the overlay (same releases the Android
+# sysroot pins; GLib is ABI-backward-compatible, so the system cairo/gdk-pixbuf/
 # harfbuzz keep working against it once the overlay is first on LD_LIBRARY_PATH).
 # sha256 verified against the .sha256sum files GNOME publishes next to each tarball.
 glib        2.90.2    edf473b4f5ee70a31d2410622ee605dc4a2c8c46dbc0ec53c9abbaf3960232fd  https://download.gnome.org/sources/glib/2.90/glib-2.90.2.tar.xz
